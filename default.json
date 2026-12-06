@@ -25,7 +25,7 @@
   "automerge": true,
   "automergeType": "pr",
   "platformAutomerge": true,
-  "automergeStrategy": "squash",
+  "automergeStrategy": "merge-commit",
   "assignees": ["abrosimov"],
   "assignAutomerge": true,
 
@@ -297,7 +297,7 @@
       "minimumReleaseAge": "14 days",
       "automerge": true,
       "addLabels": ["automerge"],
-      "prBodyNotes": ["> [!NOTE]\n> **Merges itself** (squash) once every check is green. If a check fails, it waits for you."]
+      "prBodyNotes": ["> [!NOTE]\n> **Merges itself** (merge commit) once every check is green. If a check fails, it waits for you."]
     },
     {
       "description": "Linters, formatters, test runners and type stubs are not shipped, so their majors are answered by the build. A package that a repository keeps among its runtime dependencies rather than its development ones is not covered and still asks, which is the right way round",
@@ -312,7 +312,7 @@
       "minimumReleaseAge": "14 days",
       "automerge": true,
       "addLabels": ["automerge"],
-      "prBodyNotes": ["> [!NOTE]\n> **Merges itself** (squash) once every check is green. If a check fails, it waits for you."]
+      "prBodyNotes": ["> [!NOTE]\n> **Merges itself** (merge commit) once every check is green. If a check fails, it waits for you."]
     },
     {
       "description": "A language runtime is always taken forward, its major included, in every manager that pins it: a repository that falls behind its language only faces a larger jump later, and the checks that run on the pull request are what answer whether the code still builds on it. The first build of a feature release is held off by the allowedVersions rules above rather than by a person, and the major keeps the longer quarantine",
@@ -321,7 +321,7 @@
       "minimumReleaseAge": "14 days",
       "automerge": true,
       "addLabels": ["automerge"],
-      "prBodyNotes": ["> [!NOTE]\n> **Merges itself** (squash) once every check is green. If a check fails, it waits for you."]
+      "prBodyNotes": ["> [!NOTE]\n> **Merges itself** (merge commit) once every check is green. If a check fails, it waits for you."]
     },
     {
       "description": "The runner majors the toolchain rule leaves out, decided like a base image major and carrying the same note as any other major. WARNING: the runner is matched on its datasource rather than its name, because the workflow manager names it by its bare operating system — ubuntu, windows, macos — and names a job's container: image the same way, so a name would catch the ubuntu image as well. Every runner move is a major in practice: the images are versioned by operating system release, which docker versioning reads as the major",
@@ -350,14 +350,14 @@
       "matchUpdateTypes": ["patch"],
       "matchCurrentVersion": "!/^v?0\\.0\\./",
       "addLabels": ["automerge"],
-      "prBodyNotes": ["> [!NOTE]\n> **Merges itself** (squash) once every check is green. If a check fails, it waits for you."]
+      "prBodyNotes": ["> [!NOTE]\n> **Merges itself** (merge commit) once every check is green. If a check fails, it waits for you."]
     },
     {
       "description": "Minor is qualified because the pre-1.0 rule above withholds automerge from it",
       "matchUpdateTypes": ["minor"],
       "matchCurrentVersion": "!/^v?0\\./",
       "addLabels": ["automerge"],
-      "prBodyNotes": ["> [!NOTE]\n> **Merges itself** (squash) once every check is green. If a check fails, it waits for you."]
+      "prBodyNotes": ["> [!NOTE]\n> **Merges itself** (merge commit) once every check is green. If a check fails, it waits for you."]
     },
     {
       "description": "The permanently 0.x packages the pre-1.0 rules exclude automerge, so they carry the label the two rules above withhold from 0.x",
@@ -372,7 +372,7 @@
         "opentelemetry-util-http"
       ],
       "addLabels": ["automerge"],
-      "prBodyNotes": ["> [!NOTE]\n> **Merges itself** (squash) once every check is green. If a check fails, it waits for you."]
+      "prBodyNotes": ["> [!NOTE]\n> **Merges itself** (merge commit) once every check is green. If a check fails, it waits for you."]
     },
     {
       "description": "The same exemption for a patch below 0.1, which the second pre-1.0 rule withholds automerge from",
@@ -387,20 +387,20 @@
         "opentelemetry-util-http"
       ],
       "addLabels": ["automerge"],
-      "prBodyNotes": ["> [!NOTE]\n> **Merges itself** (squash) once every check is green. If a check fails, it waits for you."]
+      "prBodyNotes": ["> [!NOTE]\n> **Merges itself** (merge commit) once every check is green. If a check fails, it waits for you."]
     },
     {
       "description": "Pins and lock file maintenance merge themselves on the inherited automerge. Lock file maintenance also carries the note of the rule that clears its age, so its pull request says both what it is and that it merges itself",
       "matchUpdateTypes": ["pin", "pinDigest", "lockFileMaintenance"],
       "addLabels": ["automerge"],
-      "prBodyNotes": ["> [!NOTE]\n> **Merges itself** (squash) once every check is green. If a check fails, it waits for you."]
+      "prBodyNotes": ["> [!NOTE]\n> **Merges itself** (merge commit) once every check is green. If a check fails, it waits for you."]
     },
     {
       "description": "Digest is qualified because the unversioned tag rule above withholds automerge from a docker digest whose tag names no version",
       "matchUpdateTypes": ["digest"],
       "matchDatasources": ["!docker"],
       "addLabels": ["automerge"],
-      "prBodyNotes": ["> [!NOTE]\n> **Merges itself** (squash) once every check is green. If a check fails, it waits for you."]
+      "prBodyNotes": ["> [!NOTE]\n> **Merges itself** (merge commit) once every check is green. If a check fails, it waits for you."]
     },
     {
       "description": "The other half of the qualification: a docker digest under a tag that names a version is a rebuilt layer and merges itself",
@@ -408,7 +408,7 @@
       "matchDatasources": ["docker"],
       "matchCurrentValue": "/\\d/",
       "addLabels": ["automerge"],
-      "prBodyNotes": ["> [!NOTE]\n> **Merges itself** (squash) once every check is green. If a check fails, it waits for you."]
+      "prBodyNotes": ["> [!NOTE]\n> **Merges itself** (merge commit) once every check is green. If a check fails, it waits for you."]
     }
   ]
 }
